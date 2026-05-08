@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+  <title>Notes App</title>
+</head>
+<body>
+  <h1>My Notes</h1>
+
+  <form method="POST">
+    <input type="text" name="note" placeholder="Write a note" required>
+    <button type="submit">Save</button>
+  </form>
+
+  <ul>
+    {% for note in notes %}
+      <li>
+        {{ note[1] }}
+        <a href="/delete/{{ note[0] }}">delete</a>
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
